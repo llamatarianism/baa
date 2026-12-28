@@ -1,11 +1,12 @@
-(ns main)
-
-(require '[wallpaper :as wall]
-         '[weather :as weather])
+(ns main
+  (:require wallpaper weather launcher power))
 
 (defn -main [opt & _]
   (println opt)
   (case opt
-    "wall" (wall/select-wallpaper)
+    "wall" (wallpaper/set-wall (wallpaper/prompt-wall))
+    "randwall" (wallpaper/set-wall (wallpaper/rand-wall))
     "weather" (weather/format-weather)
+    "launch" (launcher/launch)
+    "power" (power/power-menu)
    :else 0)) 

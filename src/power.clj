@@ -1,5 +1,5 @@
 (ns power
-  (:require [utils :as utils]
+  (:require utils 
             [babashka.process :refer [shell]]
             [clojure.string :as str]))
 
@@ -15,7 +15,7 @@
     (when (and (seq res) (you-sure? res))
       (case res
         "Lock" (shell "swaylock")
-        "Logout" (shell "loginctl terminate-session self")
+        "Logout" (shell "loginctl terminate-session self") ;; TODO FIX. `shell` runs in its own session so this does not work. 
         "Reboot" (shell "systemctl reboot")
         "Shutdown" (shell "systemctl poweroff")))))
 
