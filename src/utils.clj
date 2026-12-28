@@ -7,9 +7,11 @@
   (shell {:continue true} "pkill -x nsxiv"))
 
 ;; input is a vector of strings.
-(defn menu [input & {:keys [prompt width lines]
-                     :or   {prompt "" width 40 lines 15}}]
-  (shell {:in (str/join "\n" input) :out :string :continue true} "fuzzel --dmenu" 
-         (str "-p" prompt)
-         (str "-w" width)
-         (str "-l" lines)))
+(defn menu [input & {:keys [prompt width lines password?]
+                     :or   {prompt "> " width 40 lines 15 password? false}}]
+  (str/trim (:out
+              (shell {:in (str/join "\n" input) :out :string :continue true} "fuzzel --dmenu" 
+                     (str "-p " prompt)
+                     (str "-w " width)
+                     (str "-l " lines)
+                     (if password? "--password=·" "")))))
