@@ -1,5 +1,5 @@
 (ns main
-  (:require wallpaper weather launcher power bitwarden))
+  (:require wallpaper weather launcher power bitwarden volume))
 
 (defn -main [opt & _]
   (println opt)
@@ -9,4 +9,6 @@
     "weather" (weather/format-weather)
     "launch" (launcher/launch)
     "power" (power/power-menu)
-    "password" (bitwarden/run)))
+    "password" (bitwarden/run)
+    "upvol" (volume/change-vol (volume/get-vol) 5)
+    "downvol" (volume/change-vol (volume/get-vol) -5)))
