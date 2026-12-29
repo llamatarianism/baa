@@ -15,3 +15,6 @@
                      (str "-w " width)
                      (str "-l " lines)
                      (if password? "--password=·" "")))))
+
+(defn notify [head body]
+  (shell "notify-send" head body))
