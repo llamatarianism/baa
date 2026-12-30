@@ -13,9 +13,9 @@
 (defn menu [input & {:keys [prompt width lines password?]
                      :or   {prompt "> " width 40 lines 15 password? false}}]
   (some-out (shell {:in (str/join "\n" input) :out :string :continue true} "fuzzel --dmenu" 
-                     (str "-p " prompt)
-                     (str "-w " width)
-                     (str "-l " lines)
+                     (str "-p" prompt)
+                     (str "-w" width)
+                     (str "-l" lines)
                      (if password? "--password=·" ""))))
 
 (defn notify [head body]
