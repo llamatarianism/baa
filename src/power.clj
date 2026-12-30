@@ -12,7 +12,7 @@
     (when (and (seq res) (you-sure? res))
       (case res
         "Lock" (shell "swaylock")
-        "Logout" (shell "loginctl terminate-session self") ;; TODO FIX. `shell` runs in its own session so this does not work. 
+        "Logout" (shell "loginctl terminate-session 1") ;; works on my machine lol
         "Reboot" (shell "systemctl reboot")
         "Shutdown" (shell "systemctl poweroff")))))
 
