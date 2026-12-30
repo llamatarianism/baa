@@ -10,5 +10,5 @@
     "launch" (launcher/launch)
     "power" (power/power-menu)
     "password" (bitwarden/run)
-    "upvol" (volume/change-vol (volume/get-vol) 5)
-    "downvol" (volume/change-vol (volume/get-vol) -5)))
+    "upvol" (volume/change-vol! "+")
+    "downvol" (volume/change-vol! "-")))

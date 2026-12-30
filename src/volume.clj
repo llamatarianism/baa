@@ -6,14 +6,9 @@
 (def socket (str (System/getenv "XDG_RUNTIME_DIR") "/wob.sock"))
 
 (defn get-vol []
-  (let [res (shell {:out :string} "pactl get-sink-volume @DEFAULT_SINK@")
-        [_ vol-str] (re-find #"(\d+)%" (:out res))]
-    (parse-long vol-str)))
+  (let [res (shell {:out :string} "wpctl get-volume @DEFAULT_AUDIO_SINK@")]
+    (->> res :out (re-find #"\d\.\d\d") parse-double (* 100) Math/round)))
 
-(defn set-vol [n]
-  (shell "pactl set-sink-volume @DEFAULT_SINK@" (str n "%")))
-
-(defn change-vol [old change]
-  (let [new (min 100 (max 0 (+ old change)))]
-    (set-vol new)
-    (fs/spit socket (str new "\n"))))
+(defn change-vol! [sign]
+  (shell "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@" (str "5%" sign))
+  (fs/spit socket (str (get-vol) "\n")))
