@@ -2,7 +2,6 @@
   (:require wallpaper weather launcher power bitwarden volume))
 
 (defn -main [opt & _]
-  (println opt)
   (case opt
     "wall" (wallpaper/set-wall (wallpaper/prompt-wall))
     "randwall" (wallpaper/set-wall (wallpaper/rand-wall))
@@ -11,4 +10,5 @@
     "power" (power/power-menu)
     "password" (bitwarden/run)
     "upvol" (volume/change-vol! "+")
-    "downvol" (volume/change-vol! "-")))
+    "downvol" (volume/change-vol! "-")
+    :else (System/exit 1)))
