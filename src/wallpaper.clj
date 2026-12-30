@@ -11,14 +11,13 @@
 
 (defn prompt-wall []
   (utils/reset)
-  (-> (shell {:out :string :continue true} "nsxiv -to" wall-dir) 
-      :out str/trim not-empty))
+  (utils/some-out (shell {:out :string :continue true} "nsxiv -to" wall-dir)))
 
 (defn rand-wall []
   (-> wall-dir fs/list-dir rand-nth fs/unixify))
 
 (defn set-wall [path]
-  (when (not-empty path) 
+  (when path
     (let [pids (extract-pids (shell {:out :string :continue true} "pgrep swaybg"))]
       (process ["swaybg" "-i" path "-m" "fill"] {:continue true :err :discard})
       (when pids
