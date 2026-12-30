@@ -22,7 +22,7 @@
 
       installPhase = ''
         mkdir -p $out/bin $out/share/${pname}
-        cp ${pname} $out/share/${pname}/
+        cp ${pname}.clj $out/share/${pname}/
         makeWrapper ${pkgs.babashka}/bin/bb $out/bin/${pname} \
           --add-flags "$out/share/${pname}/${pname}.clj"
       '';
