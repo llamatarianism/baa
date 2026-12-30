@@ -4,4 +4,4 @@
 
 (defn launch []
   (utils/reset)
-  (shell "fuzzel" "-p   " "-w 40"))
+  (shell "fuzzel" "-p" "  " "-w" "40"))
