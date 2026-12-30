@@ -11,4 +11,4 @@
     "password" (bitwarden/run)
     "upvol" (volume/change-vol! "+")
     "downvol" (volume/change-vol! "-")
-    :else (System/exit 1)))
+    (System/exit 1)))
