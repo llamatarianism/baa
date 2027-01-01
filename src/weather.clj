@@ -35,4 +35,4 @@
 (defn format-weather []
   (let [[icon temp phase] ((juxt get-icon get-temp get-phase) (get-weather))]
     (print (json/generate-string {"text" (str icon temp "°C")
-                                  "alt" (str "MOON: " phase)}))))
+                                  "alt" phase}))))
